@@ -6,6 +6,8 @@
  * Nhạc nền được tách riêng trong `public/audio/`.
  * URL nhạc trong trình duyệt luôn bắt đầu bằng `/audio/ten-file.mp3`.
  */
+const publicAsset = (path) =>
+  `${import.meta.env.BASE_URL}${String(path).replace(/^\/+/, "")}`;
 export const ROOM_CONFIG = {
   appTitle: "Khoa Văn ♡ Cẩm Nhung | Romantic Memory Room",
   recipientName: "Cẩm Nhung",
