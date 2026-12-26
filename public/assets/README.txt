@@ -1,5 +1,4 @@
-Bỏ ảnh (.jpg/.png), video (.mp4) và nhạc nền (.mp3) của bạn vào thư mục này.
-Sau đó mở file src/config/content.js và điền đường dẫn dạng:
-  "/assets/ten-file.jpg"
-  "/assets/video.mp4"
-  "/assets/music.mp3"
+Thu muc tai nguyen hinh anh va video.
+Anh: public/assets/memories/photos/
+Video: public/assets/memories/videos/
+Nhac da duoc tach rieng sang public/audio/.

@@ -23,23 +23,23 @@
 </head>
 <body>
 <main>
-  <h1>Kiểm tra 3 file nhạc</h1>
+  <h1>Kiểm tra 3 file nhạc trong public/audio</h1>
   <p class="hint">Trang này phát nhạc trực tiếp bằng trình phát HTML5 của trình duyệt, không đi qua giao diện 3D. Hãy nhấn Play trên từng bài và xem trạng thái bên dưới.</p>
 
   <article>
     <h2>Mãi Mãi Bên Nhau</h2><p class="artist">Noo Phước Thịnh</p>
-    <audio controls preload="metadata"><source src="/assets/music/mai-mai-ben-nhau-noo-phuoc-thinh.mp3" type="audio/mpeg"></audio>
-    <div class="status" data-src="/assets/music/mai-mai-ben-nhau-noo-phuoc-thinh.mp3">Đang kiểm tra file...</div>
+    <audio controls preload="metadata"><source src="audio/mai-mai-ben-nhau-noo-phuoc-thinh.mp3" type="audio/mpeg"></audio>
+    <div class="status" data-src="audio/mai-mai-ben-nhau-noo-phuoc-thinh.mp3">Đang kiểm tra file...</div>
   </article>
   <article>
     <h2>Em Đồng Ý (I Do)</h2><p class="artist">Đức Phúc feat. 911 &amp; Khắc Hưng</p>
-    <audio controls preload="metadata"><source src="/assets/music/em-dong-y-duc-phuc.mp3" type="audio/mpeg"></audio>
-    <div class="status" data-src="/assets/music/em-dong-y-duc-phuc.mp3">Đang kiểm tra file...</div>
+    <audio controls preload="metadata"><source src="audio/em-dong-y-duc-phuc.mp3" type="audio/mpeg"></audio>
+    <div class="status" data-src="audio/em-dong-y-duc-phuc.mp3">Đang kiểm tra file...</div>
   </article>
   <article>
     <h2>Bâng Khuâng</h2><p class="artist">JustaTee</p>
-    <audio controls preload="metadata"><source src="/assets/music/bang-khuang-justatee.mp3" type="audio/mpeg"></audio>
-    <div class="status" data-src="/assets/music/bang-khuang-justatee.mp3">Đang kiểm tra file...</div>
+    <audio controls preload="metadata"><source src="audio/bang-khuang-justatee.mp3" type="audio/mpeg"></audio>
+    <div class="status" data-src="audio/bang-khuang-justatee.mp3">Đang kiểm tra file...</div>
   </article>
 </main>
 <script>
@@ -52,7 +52,7 @@
       const size = response.headers.get('content-length') || 'không rõ';
       const ok = response.ok && (type.includes('audio/mpeg') || type.includes('application/octet-stream'));
       el.className = 'status ' + (ok ? 'good' : 'bad');
-      el.textContent = `HTTP ${response.status} | Content-Type: ${type} | Kích thước: ${size} bytes | ${ok ? 'Đường dẫn trả về file âm thanh.' : 'Đường dẫn có thể sai hoặc server đang trả về nội dung không phải MP3.'}`;
+      el.textContent = `HTTP ${response.status} | Content-Type: ${type} | Kích thước: ${size} bytes | ${ok ? 'Đường dẫn /audio/ trả về file âm thanh.' : 'Đường dẫn có thể sai hoặc server đang trả về nội dung không phải MP3.'}`;
     } catch (error) {
       el.className = 'status bad';
       el.textContent = `Không kiểm tra được đường dẫn: ${error.name}: ${error.message}`;

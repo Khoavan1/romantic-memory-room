@@ -4,10 +4,11 @@
  * =====================================================================
  * Khi thêm ảnh/video: bỏ file vào `public/assets/`.
  * Nhạc nền được tách riêng trong `public/audio/`.
- * URL nhạc trong trình duyệt luôn bắt đầu bằng `/audio/ten-file.mp3`.
+ * Đường dẫn tài nguyên được publicAsset() tự gắn BASE_URL cho localhost và GitHub Pages.
  */
 const publicAsset = (path) =>
   `${import.meta.env.BASE_URL}${String(path).replace(/^\/+/, "")}`;
+
 export const ROOM_CONFIG = {
   appTitle: "Khoa Văn ♡ Cẩm Nhung | Romantic Memory Room",
   recipientName: "Cẩm Nhung",
@@ -21,21 +22,21 @@ export const ROOM_CONFIG = {
       id: "track-1",
       title: "Mãi Mãi Bên Nhau",
       artist: "Noo Phước Thịnh",
-      audioUrl: "/audio/mai-mai-ben-nhau-noo-phuoc-thinh.mp3",
+      audioUrl: publicAsset("/audio/mai-mai-ben-nhau-noo-phuoc-thinh.mp3"),
       mimeType: "audio/mpeg",
     },
     {
       id: "track-2",
       title: "Em Đồng Ý (I Do)",
       artist: "Đức Phúc feat. 911 & Khắc Hưng",
-      audioUrl: "/audio/em-dong-y-duc-phuc.mp3",
+      audioUrl: publicAsset("/audio/em-dong-y-duc-phuc.mp3"),
       mimeType: "audio/mpeg",
     },
     {
       id: "track-3",
       title: "Bâng Khuâng",
       artist: "JustaTee",
-      audioUrl: "/audio/bang-khuang-justatee.mp3",
+      audioUrl: publicAsset("/audio/bang-khuang-justatee.mp3"),
       mimeType: "audio/mpeg",
     },
   ],
@@ -45,7 +46,7 @@ export const ROOM_CONFIG = {
     {
       id: "clip-1",
       title: "Món quà dành cho Cẩm Nhung",
-      videoUrl: "/assets/memories/videos/video-01.mp4", // Ví dụ: "/assets/video1.mp4"
+      videoUrl: publicAsset("/assets/memories/videos/video-01.mp4"), // Ví dụ: "/assets/video1.mp4"
       durationSec: 21,
       caption: "Khoa Văn gửi Cẩm Nhung một lời chúc nhỏ, được lưu giữ trong căn phòng kỷ niệm.",
       palette: ["#2d1d24", "#9e5768", "#f3be9a"],
@@ -54,7 +55,7 @@ export const ROOM_CONFIG = {
     {
       id: "clip-2",
       title: "Một ngày bên biển",
-      videoUrl: "/assets/memories/videos/video-02.mp4", // Ví dụ: "/assets/video2.mp4"
+      videoUrl: publicAsset("/assets/memories/videos/video-02.mp4"), // Ví dụ: "/assets/video2.mp4"
       durationSec: 20,
       caption: "Anh gom những khoảnh khắc đẹp của hai đứa vào căn phòng nhỏ này để em có thể mỉm cười mỗi khi mở ra.",
       palette: ["#231920", "#69414a", "#e4c2a2"],
@@ -63,7 +64,7 @@ export const ROOM_CONFIG = {
     {
       id: "clip-3",
       title: "Khoảnh khắc của chúng mình",
-      videoUrl: "/assets/memories/videos/video-03.mp4",
+      videoUrl: publicAsset("/assets/memories/videos/video-03.mp4"),
       durationSec: 23,
       caption: "Những khoảnh khắc Khoa Văn muốn cùng Cẩm Nhung lưu giữ thật lâu.",
       palette: ["#1e2d40", "#4d6785", "#f5be93"],
@@ -77,7 +78,7 @@ export const ROOM_CONFIG = {
       id: "photo-main",
       title: "Chiều hoàng hôn bên nhau",
       date: "Tháng 5 · 2026",
-      url: "/assets/memories/photos/photo-01.jpg", // Ví dụ: "/assets/frame-main.jpg"
+      url: publicAsset("/assets/memories/photos/photo-01.jpg"), // Ví dụ: "/assets/frame-main.jpg"
       caption: "Anh muốn giữ lại khoảnh khắc bình yên khi được ở cạnh em.",
       palette: ["#f6bf8c", "#b5695b", "#402527"],
       theme: "couple",
@@ -86,7 +87,7 @@ export const ROOM_CONFIG = {
       id: "photo-polaroid-1",
       title: "Phố lên đèn",
       date: "Tháng 7 · 2026",
-      url: "/assets/memories/photos/photo-02.jpg",
+      url: publicAsset("/assets/memories/photos/photo-02.jpg"),
       caption: "Phố lên đèn, anh vẫn chỉ muốn được đi cạnh em.",
       palette: ["#ffbd80", "#8d495e", "#2b1d2c"],
       theme: "cityNight",
@@ -95,7 +96,7 @@ export const ROOM_CONFIG = {
       id: "photo-polaroid-2",
       title: "Buổi sáng cà phê",
       date: "Tháng 8 · 2026",
-      url: "/assets/memories/photos/photo-03.jpg",
+      url: publicAsset("/assets/memories/photos/photo-03.jpg"),
       caption: "Một ly cà phê ấm và nụ cười của em làm buổi sáng dịu dàng hơn.",
       palette: ["#ecd5bb", "#a97d5e", "#4e3326"],
       theme: "cafe",
@@ -104,7 +105,7 @@ export const ROOM_CONFIG = {
       id: "photo-polaroid-3",
       title: "Dã ngoại trên cỏ",
       date: "Tháng 10 · 2026",
-      url: "/assets/memories/photos/photo-04.jpg",
+      url: publicAsset("/assets/memories/photos/photo-04.jpg"),
       caption: "Một ngày chậm rãi bên em cũng đủ trở thành kỷ niệm đẹp.",
       palette: ["#c2d7b4", "#6e9168", "#2d452e"],
       theme: "picnic",
@@ -113,7 +114,7 @@ export const ROOM_CONFIG = {
       id: "photo-polaroid-4",
       title: "Bầu trời tháng Mười Hai",
       date: "Tháng 12 · 2026",
-      url: "/assets/memories/photos/photo-05.jpg",
+      url: publicAsset("/assets/memories/photos/photo-05.jpg"),
       caption: "Mỗi lần nhìn bầu trời tím hồng, anh lại muốn chia sẻ khoảnh khắc ấy cùng em.",
       palette: ["#8aa6c9", "#e6b0a1", "#46354d"],
       theme: "sunsetHill",
@@ -122,7 +123,7 @@ export const ROOM_CONFIG = {
       id: "photo-new-selfie",
       title: "Khoa Văn & Cẩm Nhung",
       date: "Kỷ niệm",
-      url: "/assets/memories/photos/photo-14.jpg",
+      url: publicAsset("/assets/memories/photos/photo-14.jpg"),
       caption: "Một khoảnh khắc nhỏ mà anh muốn lưu giữ thật lâu cùng em.",
       palette: ["#d4c4a9", "#8d9eae", "#28384d"],
       theme: "couple",
@@ -160,7 +161,7 @@ export const ROOM_CONFIG = {
       pages: [
         {
           id: "b0-p1",
-          photo: "/assets/memories/photos/photo-06.jpg",
+          photo: publicAsset("/assets/memories/photos/photo-06.jpg"),
           theme: "couple",
           palette: ["#efd0b2", "#a56969", "#3c262a"],
           caption: "buổi chiều nắng vàng",
@@ -169,7 +170,7 @@ export const ROOM_CONFIG = {
         },
         {
           id: "b0-p2",
-          photo: "/assets/memories/photos/photo-07.jpg",
+          photo: publicAsset("/assets/memories/photos/photo-07.jpg"),
           theme: "picnic",
           palette: ["#b8d1ab", "#6f966f", "#2f4a37"],
           caption: "mùa hè dịu dàng",
@@ -191,7 +192,7 @@ export const ROOM_CONFIG = {
       pages: [
         {
           id: "b1-p1",
-          photo: "/assets/memories/photos/photo-08.jpg",
+          photo: publicAsset("/assets/memories/photos/photo-08.jpg"),
           theme: "cafe",
           palette: ["#edd7bf", "#ad8061", "#4e3426"],
           caption: "sáng chủ nhật bình yên",
@@ -200,7 +201,7 @@ export const ROOM_CONFIG = {
         },
         {
           id: "b1-p2",
-          photo: "/assets/memories/photos/photo-09.jpg",
+          photo: publicAsset("/assets/memories/photos/photo-09.jpg"),
           theme: "cityNight",
           palette: ["#f6bd8c", "#8e5166", "#2c1e2e"],
           caption: "những buổi tối ấm áp",
@@ -222,7 +223,7 @@ export const ROOM_CONFIG = {
       pages: [
         {
           id: "b2-p1",
-          photo: "/assets/memories/photos/photo-10.jpg",
+          photo: publicAsset("/assets/memories/photos/photo-10.jpg"),
           theme: "sunsetHill",
           palette: ["#ffd08a", "#c96e62", "#3d2638"],
           caption: "khoảnh khắc hoàng hôn",
@@ -231,7 +232,7 @@ export const ROOM_CONFIG = {
         },
         {
           id: "b2-p2",
-          photo: "/assets/memories/photos/photo-11.jpg",
+          photo: publicAsset("/assets/memories/photos/photo-11.jpg"),
           theme: "couple",
           palette: ["#f4caa4", "#9e686b", "#3d2730"],
           caption: "dưới ánh đèn vàng",
@@ -253,7 +254,7 @@ export const ROOM_CONFIG = {
       pages: [
         {
           id: "b3-p1",
-          photo: "/assets/memories/photos/photo-12.jpg",
+          photo: publicAsset("/assets/memories/photos/photo-12.jpg"),
           theme: "picnic",
           palette: ["#c2d9b8", "#74966e", "#314933"],
           caption: "dành riêng cho hai đứa",
@@ -262,7 +263,7 @@ export const ROOM_CONFIG = {
         },
         {
           id: "b3-p2",
-          photo: "/assets/memories/photos/photo-13.jpg",
+          photo: publicAsset("/assets/memories/photos/photo-13.jpg"),
           theme: "sunsetHill",
           palette: ["#a0b4cf", "#e7b2a6", "#423348"],
           caption: "chương tiếp theo",
